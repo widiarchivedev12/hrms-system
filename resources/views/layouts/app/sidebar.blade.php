@@ -18,6 +18,12 @@
                 </flux:sidebar.group>
 
                 @if (auth()->user()->hasRole(\App\Enums\UserRole::Hr, \App\Enums\UserRole::Owner))
+                    <flux:sidebar.group heading="HR" class="grid">
+                        <flux:sidebar.item icon="users" :href="route('admin.employees.index')" :current="request()->routeIs('admin.employees.*')" wire:navigate>
+                            Karyawan
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+
                     <flux:sidebar.group heading="Pengaturan" class="grid">
                         <flux:sidebar.item icon="building-office" :href="route('admin.settings.divisions')" :current="request()->routeIs('admin.settings.divisions')" wire:navigate>
                             Divisi
