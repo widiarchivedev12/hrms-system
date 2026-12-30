@@ -16,6 +16,23 @@
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
+
+                @if (auth()->user()->hasRole(\App\Enums\UserRole::Hr, \App\Enums\UserRole::Owner))
+                    <flux:sidebar.group heading="Pengaturan" class="grid">
+                        <flux:sidebar.item icon="building-office" :href="route('admin.settings.divisions')" :current="request()->routeIs('admin.settings.divisions')" wire:navigate>
+                            Divisi
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="clock" :href="route('admin.settings.shifts')" :current="request()->routeIs('admin.settings.shifts')" wire:navigate>
+                            Shift
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="map-pin" :href="route('admin.settings.locations')" :current="request()->routeIs('admin.settings.locations')" wire:navigate>
+                            Lokasi kerja
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="calendar-days" :href="route('admin.settings.holidays')" :current="request()->routeIs('admin.settings.holidays')" wire:navigate>
+                            Hari libur
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
             </flux:sidebar.nav>
 
             <flux:spacer />
