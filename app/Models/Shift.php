@@ -72,6 +72,14 @@ class Shift extends Model
     }
 
     /**
+     * @return HasMany<Attendance, $this>
+     */
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    /**
      * Store times as "H:i:s" and read them back as "H:i", whatever the database returns.
      *
      * @return Attribute<string, string>

@@ -88,6 +88,7 @@ class MasterDataService
     private function shiftIsInUse(Shift $shift): bool
     {
         return $shift->divisionSchedules()->exists()
-            || $shift->scheduleOverrides()->exists();
+            || $shift->scheduleOverrides()->exists()
+            || $shift->attendances()->exists();
     }
 }
