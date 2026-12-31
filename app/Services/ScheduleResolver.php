@@ -57,7 +57,7 @@ class ScheduleResolver
 
     /**
      * @param  Collection<string, ScheduleOverride>  $overrides  keyed by `Y-m-d`
-     * @param  Collection<string, string>  $holidays  keyed by `Y-m-d`
+     * @param  Collection<string, Holiday>  $holidays  keyed by `Y-m-d`
      * @param  Collection<int, DivisionSchedule>  $weeklyShifts  keyed by ISO weekday
      */
     private function resolve(
@@ -99,7 +99,7 @@ class ScheduleResolver
     }
 
     /**
-     * @return Collection<string, string>
+     * @return Collection<string, Holiday>
      */
     private function holidaysBetween(CarbonImmutable $from, CarbonImmutable $to): Collection
     {
@@ -107,7 +107,7 @@ class ScheduleResolver
             ->where('date', '>=', $from->toDateString())
             ->where('date', '<', $to->addDay()->toDateString())
             ->get()
-            ->mapWithKeys(fn (Holiday $holiday): array => [$holiday->date->toDateString() => $holiday->description]);
+            ->keyBy(fn (Holiday $holiday): string => $holiday->date->toDateString());
     }
 
     /**
