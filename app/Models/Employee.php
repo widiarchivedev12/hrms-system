@@ -66,6 +66,14 @@ class Employee extends Model
     }
 
     /**
+     * @return HasMany<Attendance, $this>
+     */
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    /**
      * Whether the date falls between the join date and the leave date, both inclusive.
      */
     public function isEmployedOn(CarbonInterface $date): bool
